@@ -1,8 +1,10 @@
 import 'dart:convert';
+
 import 'dart:io';
 import 'package:http/http.dart' as http;
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:woo_english/app/api/api_constant/api_constant.dart';
 import 'package:woo_english/app/api/api_model/user_data_model.dart';
@@ -211,14 +213,39 @@ class EditProfileController extends AppController {
   }
 
   Future<void> clickOnTakePhoto() async {
-    Get.back();
-    image.value = await IP.pickImage(wantCropper: true);
+    PermissionStatus cameraPermission = await Permission.camera.request();
+    if(cameraPermission.isGranted){
+      Get.back();
+      image.value = await IP.pickImage(wantCropper: true);
+    }else
+      if(cameraPermission.isPermanentlyDenied){
+        Get.back();
+
+        openAppSettings();
+      }else if(cameraPermission.isDenied){
+        Get.back();
+         openAppSettings();
+      }
+    // Get.back();
+    // image.value = await IP.pickImage(wantCropper: true);
   }
 
   Future<void> clickOnChooseFromLibrary() async {
-    Get.back();
-    image.value =
-        await IP.pickImage(wantCropper: true, pickImageFromGallery: true);
+    PermissionStatus galleryPermission = await Permission.photos.request();
+    if (galleryPermission.isGranted) {
+      Get.back();
+      image.value =
+      await IP.pickImage(wantCropper: true, pickImageFromGallery: true);
+      // Get.back();
+      // image.value =
+      //     await IP.pickImage(wantCropper: true, pickImageFromGallery: true);
+    }else if(galleryPermission.isPermanentlyDenied){
+      Get.back();
+      openAppSettings();
+    }else if(galleryPermission.isDenied){
+      Get.back();
+      openAppSettings();
+    }
   }
 
   void clickOnRemovePhoto() {

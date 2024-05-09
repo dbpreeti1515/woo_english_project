@@ -38,7 +38,8 @@ class MySubscriptionController extends AppController{
   RxMap paymentStatusData = Map().obs;
 
   @override
-  void onInit()async {
+  Future<void> onInit() async {
+    inAsyncCall.value = true;
 
     MembershipPlan.value=await DatabaseHelper.databaseHelperInstance.getParticularData(key: DatabaseConst.columnMembershipPlan);
     MembershipDate.value=await DatabaseHelper.databaseHelperInstance.getParticularData(key: DatabaseConst.columnMembershipDate);
@@ -48,11 +49,12 @@ class MySubscriptionController extends AppController{
     isnstansToekn.value =await DatabaseHelper.databaseHelperInstance.getParticularData(key: DatabaseConst.columnToken);
     print(MembershipPlan.value+MembershipExpireDate.value+MembershipDate.value+'token in my plan page');
     if(isnstansToekn.value!=null)
+      inAsyncCall.value = false;
     await GetSubcriptionAPI();
 
 
 
-
+    inAsyncCall.value = false;
     super.onInit();
   }
   @override
@@ -225,6 +227,11 @@ class MySubscriptionController extends AppController{
   //     return false;
   //   }
   // }
+
+  Future<void> onRefresh() async {
+
+    await onInit();
+  }
 
   Future<void> PaymentStatusAPI(
       plan_id, amount, currency, status, transaction_id) async {

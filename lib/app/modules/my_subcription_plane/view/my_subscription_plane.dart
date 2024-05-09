@@ -28,33 +28,36 @@ class MyPlanSubscriptionView extends GetView<MySubscriptionController> {
             Expanded(
               child: ScrollConfiguration(
                 behavior: ListScrollBehaviour(),
-                child: ListView(
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  padding: EdgeInsets.only(
-                      top: 16.px,
-                      left: 28.px,
-                      right: 28.px,
-                      bottom: C.margin + C.margin),
-                  children: [
-                    textViewSubcriptionDetails(),
-                    SizedBox(
-                      height: 15.px,
-                    ),
-                    textViewSubscriptionManage(),
+                child: CW.commonRefreshIndicator(
+                  onRefresh: () => controller.onRefresh(),
+                  child: ListView(
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    padding: EdgeInsets.only(
+                        top: 16.px,
+                        left: 28.px,
+                        right: 28.px,
+                        bottom: C.margin + C.margin),
+                    children: [
+                      textViewSubcriptionDetails(),
+                      SizedBox(
+                        height: 15.px,
+                      ),
+                      textViewSubscriptionManage(),
 
-                    SizedBox(
-                      height: 15.px,
-                    ),
-                    ActivePlan(context),
-                    SizedBox(
-                      height: 15.px,
-                    ),
-                    listViewPlan(),
-                    SizedBox(
-                      height: 20.px,
-                    ),
-                    buttonViewSubscription(context)
-                  ],
+                      SizedBox(
+                        height: 15.px,
+                      ),
+                      ActivePlan(context),
+                      SizedBox(
+                        height: 15.px,
+                      ),
+                      listViewPlan(),
+                      SizedBox(
+                        height: 20.px,
+                      ),
+                      buttonViewSubscription(context)
+                    ],
+                  ),
                 ),
               ),
             ),

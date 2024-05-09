@@ -68,6 +68,23 @@ class C {
   static const textContinueWith = "Or continue with";
   static const textDontHaveAccount = "Don’t have an Account?";
   static const textSignUp = "SIGN UP";
+  static const textUnderstands = "I Understand";
+
+  static const textWelcomeWooEnglish = "Welcome to WooEnglish";
+  static const textPurpose = "Purpose of the Application";
+  static const textPurposeContent = "WooEnglish is designed to help you learn English through the power of storytelling. Our stories are crafted to enhance your language skills in a fun and engaging way.";
+  static const textContentDisclaimer = "Content Disclaimer:";
+  static const textContentDisclaimerContent = "Please be aware that the stories in this application are created for educational purposes only. They may contain inaccuracies or simplified versions of facts, events, or places. The primary goal is to facilitate language learning, not to provide factual instruction.";
+  static const textUserAgreement = "User Agreement:";
+  static const textUserAgreementContent = "By proceeding with registration, you acknowledge and accept that the content may not be factually accurate and agree to use it solely to enhance your English language skills.";
+
+  static const textCookies = "On May 16, 2023, we announced that we will require partners using our publisher products — Google AdSense, Ad Manager, or AdMob — to use a certified CMP that integrates with IAB Europe’s Transparency and Consent Framework (TCF) when serving ads to users in the European Economic Area (EEA) or the UK. You can view a list of certified CMPs in our help center (Ad Manager, AdMob, AdSense)."
+      "\n \n In July, as a follow up, we announced that we will begin to apply this requirement on January 16, 2024. This email serves as a reminder of that approaching deadline."
+      "\n \n Enforcement will begin January 16 on a small percentage of EEA and UK traffic, and will ramp up until we enforce across all EEA and UK traffic by end of February 2024. To ensure your monetization is not impacted, please have a certified CMP in place by January 16, 2024."
+      "\n \n Once enforcement begins, if you send Google an ad request for EEA or UK traffic, and it does not use a TCF-certified CMP (Ad Manager, AdMob, AdSense), personalized and non-personalized ads will no longer be eligible to serve. Instead, only Limited ads will be eligible to serve on Ad Manager and AdMob, and no ads will serve on AdSense. As a reminder, Limited ads are significantly more restrictive than non-personalized ads. As such, relying solely on Limited ads will likely decrease your EEA and UK revenue."
+      "\n \n We will continue to support your transition as you prepare for the new requirements. Please review our help center for further details (Ad Manager, AdMob, AdSense), including the full list of Google-certified CMPs.";
+
+
 
   ///SignUp
   static const textHello = "Hello!";
@@ -116,6 +133,8 @@ class C {
   static const textRecommendedForYou = "Recommended For You";
   static const textYourFavorite = "Your Favorites";
   static const textNewRelease = "New Release";
+  static const textSubscribeNow = "Subscribe Now";
+
   static const textMemberOnlyBooks = /*Members - Only Books*/
       "Books For Exclusive Members";
   static const textFamousAuthors = "Most Popular Narrators";
@@ -172,7 +191,7 @@ class C {
   static const textTermAndCondition = "Terms & Condition";
   static const textPrivacyPolicy = "Privacy Policy";
   static const textPrivacyPolicyDis =
-      '''Lorem ipsum dolor sit ameamet interdum. Leo ut posuere mauris amet amet nibh fames posuere. Amet nec sociis ornare commodo nascetur eu vitae proin. Mauris neque    posuere. Amet nec sociis ornare  commodo nascetur eu vitae proin. Mauris  neque enim elementum vel nullam nunc laoreet elementum.\n''';
+  '''Lorem ipsum dolor sit ameamet interdum. Leo ut posuere mauris amet amet nibh fames posuere. Amet nec sociis ornare commodo nascetur eu vitae proin. Mauris neque    posuere. Amet nec sociis ornare  commodo nascetur eu vitae proin. Mauris  neque enim elementum vel nullam nunc laoreet elementum.\n''';
   static const textHelpAndSupport = "Help & Support";
   static const textLogout = "Logout";
 
@@ -209,6 +228,10 @@ class C {
   static const textSubscription = "Subscription";
   static const textMySubcriptionPlan = "My Subscriptions";
   static const textGetAccessToAllBooksAndFeatures = "Membership Plans";
+  static const textSelectPayment = "Please select any Payment";
+  static const textTC = "Please agree with term & condition ";
+  static const textAgreeTC = "Agree With Terms & Conditions";
+
 
   static const textSubscriptionDis = "Upgrade today and experience the ultimate reading experience!";
 
@@ -273,7 +296,7 @@ class C {
 
   ///TermsAndCondition
   static String textTermsAndConditionDis =
-      '''Lorem ipsum dolor sit amet consectetur. Tincidunt mi justo eget ac amet lacus dolor cursus in. Aliquam condimentum consequat ut consectetur. Sapien interdum pulvinarenim tincidunt sit. Ut laoreet amet nec elementum vel proin facilisi pellentesque. Duis sit sit turpis ornare euismod elementum leo sapien. Et risus tempor eget donec. Arcu commodo fringilla facilisi nunc egestas. Leo ut posuere mauris amet amet nibh fames posuere. Amet nec sociis ornare commodo nascetur eu vitae proin. Mauris neque enim elementum vel nullam nunc laoreet elementum.\n\nLorem ipsum dolor sit amet consectetur. Tincidunt mi justo eget ac amet lacus dolor cursus in. Aliquam condimentum consequat ut consectetur. Sapien interdum pulvinar enim tincidunt sit. Ut laoreet  amet nec elementum vel proin facilisi pellentesque. Duis sit   sit turpis ornare euismod elementum leo sapien. Et risus   tempor eget donec. Arcu commodo fringilla facilisi nunc   egestas. Leo ut posuere mauris amet amet nibh fames   posuere. Amet nec sociis ornare do fringilla facilisi nunc   egestas. Leo ut posuere mauris amet amet nibh fames   posuere. Amet nec sociis ornare do fringilla facilisi nunc   egestas. Leo ut posuere mauris amet amet nibh fames   posuere. Amet nec sociis ornare do fringilla facilisi nunc   egestas. Leo ut posuere mauris amet amet nibh fames   posuere. Amet nec sociis ornare do fringilla facilisi nunc   egestas. Leo ut posuere mauris amet amet nibh fames   posuere. Amet nec sociis ornare do fringilla facilisi nunc   egestas. Leo ut posuere mauris amet amet nibh fames   posuere. Amet nec sociis ornare do fringilla facilisi nunc   egestas. Leo ut posuere mauris amet amet nibh fames   posuere. Amet nec sociis ornare  commodo nascetur eu vitae proin. Mauris  neque enim elementum vel nullam nunc laoreet elementum.''';
+  '''Lorem ipsum dolor sit amet consectetur. Tincidunt mi justo eget ac amet lacus dolor cursus in. Aliquam condimentum consequat ut consectetur. Sapien interdum pulvinarenim tincidunt sit. Ut laoreet amet nec elementum vel proin facilisi pellentesque. Duis sit sit turpis ornare euismod elementum leo sapien. Et risus tempor eget donec. Arcu commodo fringilla facilisi nunc egestas. Leo ut posuere mauris amet amet nibh fames posuere. Amet nec sociis ornare commodo nascetur eu vitae proin. Mauris neque enim elementum vel nullam nunc laoreet elementum.\n\nLorem ipsum dolor sit amet consectetur. Tincidunt mi justo eget ac amet lacus dolor cursus in. Aliquam condimentum consequat ut consectetur. Sapien interdum pulvinar enim tincidunt sit. Ut laoreet  amet nec elementum vel proin facilisi pellentesque. Duis sit   sit turpis ornare euismod elementum leo sapien. Et risus   tempor eget donec. Arcu commodo fringilla facilisi nunc   egestas. Leo ut posuere mauris amet amet nibh fames   posuere. Amet nec sociis ornare do fringilla facilisi nunc   egestas. Leo ut posuere mauris amet amet nibh fames   posuere. Amet nec sociis ornare do fringilla facilisi nunc   egestas. Leo ut posuere mauris amet amet nibh fames   posuere. Amet nec sociis ornare do fringilla facilisi nunc   egestas. Leo ut posuere mauris amet amet nibh fames   posuere. Amet nec sociis ornare do fringilla facilisi nunc   egestas. Leo ut posuere mauris amet amet nibh fames   posuere. Amet nec sociis ornare do fringilla facilisi nunc   egestas. Leo ut posuere mauris amet amet nibh fames   posuere. Amet nec sociis ornare do fringilla facilisi nunc   egestas. Leo ut posuere mauris amet amet nibh fames   posuere. Amet nec sociis ornare  commodo nascetur eu vitae proin. Mauris  neque enim elementum vel nullam nunc laoreet elementum.''';
 
   ///HelpAndSupport
   static const imageHelpAndSupport = "assets/images/help_support.png";

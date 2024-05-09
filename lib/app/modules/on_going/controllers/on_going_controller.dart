@@ -87,6 +87,7 @@ class OnGoingController extends AppController{
       print("this is ongoing response ${jsonDecode(response!.body??'')}");
 
       getDataModel.value = GetDashBoardBooksModel.fromJson(jsonDecode(response.body));
+      booksList.clear();
 
 
       if (offset == 0) {

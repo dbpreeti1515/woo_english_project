@@ -19,9 +19,12 @@ import 'package:woo_english/firebase_options.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'app/routes/app_pages.dart';
 import 'app/theme/constants/constants.dart';
+final navigatorKey = GlobalKey<NavigatorState>();
+
 
 final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
-    FlutterLocalNotificationsPlugin();
+FlutterLocalNotificationsPlugin();
+
 
 bool initializeNotification = false;
 

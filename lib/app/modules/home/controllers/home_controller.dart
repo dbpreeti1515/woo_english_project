@@ -343,8 +343,7 @@ class HomeController extends AppController {
         .getRequest(url: UriConstant.endPointGetContinueBook);
     responseCode.value = response?.statusCode ?? 0;
     if (CM.responseCheckForGetMethod(response: response)) {
-      getDashBoardBooksModel =
-          GetDashBoardBooksModel.fromJson(jsonDecode(response?.body ?? ""));
+      getDashBoardBooksModel = GetDashBoardBooksModel.fromJson(jsonDecode(response?.body ?? ""));
       return getDashBoardBooksModel;
     } else {
       return null;

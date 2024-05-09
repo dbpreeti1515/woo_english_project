@@ -1,5 +1,7 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 
 import 'package:get/get.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
@@ -17,19 +19,12 @@ import '../controllers/sign_in_controller.dart';
 class SignInView extends GetView<SignInController> {
   const SignInView({Key? key}) : super(key: key);
 
-
   @override
   Widget build(BuildContext context) {
-
     WidgetsBinding.instance!.addPostFrameCallback((_) {
-
-      if(isUserLogin.isEmpty){
+      if (isUserLogin.isEmpty) {
         _showBottomSheet(context);
       }
-
-
-
-
     });
     return Obx(
       () => AbsorbPointer(
@@ -47,8 +42,7 @@ class SignInView extends GetView<SignInController> {
                   child: Stack(
                     children: [
                       SingleChildScrollView(
-
-                        child:    Padding(
+                        child: Padding(
                             padding: EdgeInsets.symmetric(
                               horizontal: C.margin,
                             ),
@@ -101,17 +95,17 @@ class SignInView extends GetView<SignInController> {
                                       children: [
                                         Expanded(
                                             child: Divider(
-                                              color: Col.onSecondary,
-                                              thickness: 2.px,
-                                              endIndent: 10.px,
-                                            )),
+                                          color: Col.onSecondary,
+                                          thickness: 2.px,
+                                          endIndent: 10.px,
+                                        )),
                                         textViewContinueWith(),
                                         Expanded(
                                             child: Divider(
-                                              color: Col.onSecondary,
-                                              thickness: 2.px,
-                                              indent: 10.px,
-                                            )),
+                                          color: Col.onSecondary,
+                                          thickness: 2.px,
+                                          indent: 10.px,
+                                        )),
                                       ],
                                     ),
                                     SizedBox(
@@ -119,7 +113,7 @@ class SignInView extends GetView<SignInController> {
                                     ),
                                     Row(
                                       mainAxisAlignment:
-                                      MainAxisAlignment.center,
+                                          MainAxisAlignment.center,
                                       children: [
                                         /* SizedBox(
                                           height: 30.px,
@@ -141,7 +135,7 @@ class SignInView extends GetView<SignInController> {
                                     ),
                                     Row(
                                       mainAxisAlignment:
-                                      MainAxisAlignment.center,
+                                          MainAxisAlignment.center,
                                       children: [
                                         textViewDontHaveAccount(),
                                         buttonViewSignUp()
@@ -153,8 +147,8 @@ class SignInView extends GetView<SignInController> {
                                   height: C.margin,
                                 ),
                               ],
-                            )),)
-
+                            )),
+                      )
                     ],
                   ),
                 ),
@@ -272,84 +266,118 @@ class SignInView extends GetView<SignInController> {
             .textTheme
             .titleLarge
             ?.copyWith(fontFamily: C.fontOpenSans, color: Col.darkGreen),
-      ); 
+      );
 
-   _showBottomSheet(BuildContext context) {
+  _showBottomSheet(BuildContext context) {
     return showModalBottomSheet(
       context: context,
       builder: (BuildContext context) {
         return Container(
           width: MediaQuery.of(context).size.width,
           padding: EdgeInsets.all(16.0),
-          child: Stack(
-           // mainAxisSize: MainAxisSize.min,
+          child: Column(
+            mainAxisSize: MainAxisSize.max,
             children: <Widget>[
+              Text(
+                C.textWelcomeWooEnglish.toUpperCase(),
+                style: TextStyle(
+                    color: Col.primary, fontSize: 20, fontFamily: 'Helvetica'),
+              ),
+              SizedBox(
+                height: 10,
+              ),
+              SizedBox(
+                height: MediaQuery.sizeOf(context).height * 0.4,
 
-              SingleChildScrollView(
-                child: Column(
-                  children: [
-                    Text("ACCEPT COOKIES",style: TextStyle(color: Col.primary,fontSize: 20,fontFamily: 'Helvetica'),),
-                    SizedBox(height: 10,),
-                    Text(
-                      "On May 16, 2023, we announced that we will require partners using our publisher products — Google AdSense, Ad Manager, or AdMob — to use a certified CMP that integrates with IAB Europe’s Transparency and Consent Framework (TCF) when serving ads to users in the European Economic Area (EEA) or the UK. You can view a list of certified CMPs in our help center (Ad Manager, AdMob, AdSense)."
-                      "\n \n In July, as a follow up, we announced that we will begin to apply this requirement on January 16, 2024. This email serves as a reminder of that approaching deadline."
-                      "\n \n Enforcement will begin January 16 on a small percentage of EEA and UK traffic, and will ramp up until we enforce across all EEA and UK traffic by end of February 2024. To ensure your monetization is not impacted, please have a certified CMP in place by January 16, 2024."
-                      "\n \n Once enforcement begins, if you send Google an ad request for EEA or UK traffic, and it does not use a TCF-certified CMP (Ad Manager, AdMob, AdSense), personalized and non-personalized ads will no longer be eligible to serve. Instead, only Limited ads will be eligible to serve on Ad Manager and AdMob, and no ads will serve on AdSense. As a reminder, Limited ads are significantly more restrictive than non-personalized ads. As such, relying solely on Limited ads will likely decrease your EEA and UK revenue."
-                      "\n \n We will continue to support your transition as you prepare for the new requirements. Please review our help center for further details (Ad Manager, AdMob, AdSense), including the full list of Google-certified CMPs.",
-                      textAlign: TextAlign.left,
-                      style: TextStyle(fontSize: 14.0,fontFamily: 'Helvetica'),
+                //     margin: EdgeInsets.only(right: 10),
 
+                child: ScrollConfiguration(
+                  behavior: ListScrollBehaviour(),
+                  child: Scrollbar(
+                    child: SingleChildScrollView(
+                      child: Padding(
+                        padding: const EdgeInsets.only(right: 15),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            SizedBox(
+                              height: 10,
+                            ),
+                            disclaimerHeading(C.textPurpose),
+                            SizedBox(
+                              height: 5,
+                            ),
+                            DisclainmerContent(C.textPurposeContent),
+                            SizedBox(
+                              height: 15,
+                            ),
+                            disclaimerHeading(C.textContentDisclaimer),
+                            SizedBox(
+                              height: 5,
+                            ),
+                            DisclainmerContent(C.textContentDisclaimerContent),
+                            SizedBox(
+                              height: 15,
+                            ),
+                            disclaimerHeading(C.textUserAgreement),
+                            SizedBox(
+                              height: 5,
+                            ),
+                            DisclainmerContent(C.textUserAgreementContent),
+                            SizedBox(
+                              height: 15,
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
-                    SizedBox(height: 30,),
-                  ],
+                  ),
                 ),
               ),
-              SizedBox(height: 16.0),
               Align(
-                alignment:Alignment.bottomCenter ,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: [
-                    ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.white,
-
-
-
+                alignment: Alignment.bottomCenter,
+                child: Padding(
+                  padding: const EdgeInsets.only(top: 10.0),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Col.darkGreen,
+                        ),
+                        onPressed: () {
+                          Navigator.pop(context); // Close the bottom sheet
+                        },
+                        child: Text(
+                          C.textUnderstands,
+                          style: TextStyle(color: Colors.white,fontWeight: FontWeight.w600,fontSize: 16),
+                        ),
                       ),
-
-
-                      onPressed: () {
-                        Navigator.pop(context); // Close the bottom sheet
-                      },
-                      child: Text('Reject Cookies',style: TextStyle(
-                        color: Col.darkGreen
-                      ),),
-                    ),
-                    ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Col.darkGreen,
-
-
-
-                      ),
-
-
-                      onPressed: () {
-                        Navigator.pop(context); // Close the bottom sheet
-                      },
-                      child: Text('Accept Cookies',style: TextStyle(
-                        color: Colors.white
-                      ),),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
-
             ],
           ),
         );
       },
+    );
+  }
+
+  Text DisclainmerContent(String text) {
+    return Text(
+      text,
+      textAlign: TextAlign.left,
+      style: TextStyle(fontSize: 14.0, fontFamily: 'Helvetica'),
+    );
+  }
+
+  Text disclaimerHeading(String text) {
+    return Text(
+      text,
+      textAlign: TextAlign.left,
+      style: TextStyle(
+          fontSize: 18.0, fontFamily: 'Helvetica', color: Col.darkGreen),
     );
   }
 }

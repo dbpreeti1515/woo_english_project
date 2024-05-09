@@ -11,8 +11,21 @@
     <uses-permission android:name="android.permission.WAKE_LOCK"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
 
+    <!-- ADD THIS QUERY FOR CAMERA -->
+<!--    <uses-permission android:name="android.permission.CAMERA" />-->
+
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+
+    <!-- Required only if your app needs to access videos
+         that other apps created. -->
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+
+    <!-- Required only if your app needs to access audio files
+         that other apps created. -->
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
 
     <!-- ADD THIS QUERY FOR FACEBOOK AUTHENTICATION -->
+
     <queries>
         <provider android:authorities="com.facebook.katana.provider.PlatformProvider" />
     </queries>
@@ -67,6 +80,10 @@
                     android:scheme="https" />
             </intent-filter>
         </activity>
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_channel_id"
+            android:value="high_importance_channel"
+            />
 
         <!-- ADD THIS "SERVICE" FOR AUDIO SERVICE -->
         <service android:name="com.ryanheise.audioservice.AudioService"
@@ -74,6 +91,9 @@
             android:exported="true" tools:ignore="Instantiatable,MissingClass">
             <intent-filter>
                 <action android:name="android.media.browse.MediaBrowserService" />
+                <action android:name="com.getset.getset.c2dm.intent.RECEIVE" />
+                <action android:name="com.getset.getset.c2dm.intent.REGISTRATION" />
+                <category android:name="com.getset.getset" />
             </intent-filter>
         </service>
 

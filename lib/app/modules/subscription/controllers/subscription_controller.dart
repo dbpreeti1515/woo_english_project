@@ -32,6 +32,7 @@ class SubscriptionController extends AppController {
   RxMap GetSubcriptionData = Map().obs;
   RxMap paymentStatusData = Map().obs;
   RxString isnstansToekn = ''.obs;
+  RxBool checkBoxValue = false.obs;
 
   RxInt GetSubcriptionDataLength = 0.obs;
 
@@ -131,12 +132,12 @@ class SubscriptionController extends AppController {
     'Listen On-The-Go',
   ];
   Future<void> paymentStatusAPI(
-    String plan_id,
-    String amount,
-    String currency,
-    String status,
-    String transaction_id,
-  ) async {
+      String plan_id,
+      String amount,
+      String currency,
+      String status,
+      String transaction_id,
+      ) async {
     isLoading.value = true;
     try {
       var headers = {'Authorization': 'Bearer Bearer $token'};
@@ -194,13 +195,19 @@ class SubscriptionController extends AppController {
 
       //print("Transaction Id ${paymentIntent.value['data'][0]['balanceTransaction']}");
 
-      isPaymentLoading.value = false;
       // DIsplay payment sheet
       await displayPaymentSheet();
+
+      isPaymentLoading.value = false;
+      inAsyncCall.value = false;
+
     } catch (e) {
       isPaymentLoading.value = false;
-      print(e);
-      //throw Exception(e.toString());
+
+      inAsyncCall.value = false;
+
+      throw Exception(e.toString());
+
     }
   }
 
@@ -217,7 +224,7 @@ class SubscriptionController extends AppController {
           Uri.parse('https://api.stripe.com/v1/payment_intents'),
           headers: {
             'Authorization':
-                'Bearer sk_test_51O9UUJL0eU4RO2jC7mqur9hInkdtZ1exQCT3Xjz73VI14ZiUI0u3FXOgqWqDWQbRhNO4D0gCh8lBcqJk8fFozsuh00BVlX4LVs',
+            'Bearer sk_test_51O9UUJL0eU4RO2jC7mqur9hInkdtZ1exQCT3Xjz73VI14ZiUI0u3FXOgqWqDWQbRhNO4D0gCh8lBcqJk8fFozsuh00BVlX4LVs',
             'Content-type': 'application/x-www-form-urlencoded'
           });
       paymentIntent1.value = jsonDecode(response.body);
@@ -237,40 +244,41 @@ class SubscriptionController extends AppController {
 
       await Stripe.instance
           .presentPaymentSheet(
-              options: PaymentSheetPresentOptions(timeout: 1200000))
+          options: PaymentSheetPresentOptions(timeout: 1200000))
           .then((value) => {
-                print('payment success'),
-                print(" YYYYYYYYYYYYYYYYY $value"),
-                // paymentStatusAPI();
+        print('payment success'),
+        print(" YYYYYYYYYYYYYYYYY $value"),
+        // paymentStatusAPI();
 
-                //
-                // if(selectedRadioButton.value==1){
-                // isSilverSubscribed.value = true,
-                //   isSubscribed.value =true,
-                //
-                // }else
-                //
-                // if(selectedRadioButton.value==2){
-                // isPlatinumSubscribed.value = true,
-                //   isSubscribed.value =true,
-                // }else
-                //
-                // if(selectedRadioButton.value==3){
-                // isGoldenSubscribed.value=true,
-                //   isSubscribed.value =true,
-                // },
-                PaymentStatusAPI(
-                    selectedRadioID.value.toString(),
-                    selectedRadioPrice.value.toString(),
-                    paymentIntent1.value['currency'],
-                    'success',
-                    paymentIntent1.value['id'].toString()),
+        //
+        // if(selectedRadioButton.value==1){
+        // isSilverSubscribed.value = true,
+        //   isSubscribed.value =true,
+        //
+        // }else
+        //
+        // if(selectedRadioButton.value==2){
+        // isPlatinumSubscribed.value = true,
+        //   isSubscribed.value =true,
+        // }else
+        //
+        // if(selectedRadioButton.value==3){
+        // isGoldenSubscribed.value=true,
+        //   isSubscribed.value =true,
+        // },
+        PaymentStatusAPI(
+            selectedRadioID.value.toString(),
+            selectedRadioPrice.value.toString(),
+            paymentIntent1.value['currency'],
+            'success',
+            paymentIntent1.value['id'].toString()),
 
-                print('payment success')
-              });
+        print('payment success')
+      });
       print("this is amount ${selectedRadioPrice.value}");
     } catch (e) {
       print("display exception $e");
+      isPaymentLoading.value = false;
       throw Exception(e);
     }
   }

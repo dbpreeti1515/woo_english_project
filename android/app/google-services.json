@@ -14,6 +14,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "551305220605-6i4voo1taa9i6aq0erl0e71s0tarq016.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "app.woo.english.woo_english_application",
+            "certificate_hash": "5c648cff20e2046027d2be3481ffd835a003f47f"
+          }
+        },
+        {
           "client_id": "551305220605-9pgus4c6pskqg5nrdej1l3s5d4td7dck.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
@@ -27,6 +35,14 @@
           "android_info": {
             "package_name": "app.woo.english.woo_english_application",
             "certificate_hash": "a248f3372cf5e364018d2db909fa50afd00a4b67"
+          }
+        },
+        {
+          "client_id": "551305220605-g0n7u33esnjsbu32hfes915capkh7124.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "app.woo.english.woo_english_application",
+            "certificate_hash": "b43718ac4eb25041ae8b2005509cf79e8157ec20"
           }
         },
         {

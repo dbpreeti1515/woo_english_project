@@ -86,48 +86,8 @@ class ReadBookController extends AppController with WidgetsBindingObserver {
       value: FontStyle.italic,
     )
   ].obs;
-  RxList<DropdownMenuItem<String>> listFontFamily = [
-    DropdownMenuItem(
-      child: Text(C.fontArial),
-      value: C.fontArial,
-    ),
-    DropdownMenuItem(
-      child: Text(C.fontTimes_New_Roman),
-      value: C.fontTimes_New_Roman,
-    ),
-    DropdownMenuItem(
-      child: Text(C.fontgeorgia),
-      value: C.fontgeorgia,
-    ),
-    DropdownMenuItem(
-      child: Text(C.fontVerdana),
-      value: C.fontVerdana,
-    ),
-  ].obs;
-  RxList<DropdownMenuItem<String>> imageUrlList = [
-    DropdownMenuItem(
-      child: Text('https://english-e-reader.net/images/reader/1.png'),
-      value: C.fontArial,
-    ),
-    DropdownMenuItem(
-      child: Text('https://english-e-reader.net/images/reader/1.png'),
-      value: C.fontInter,
-    ),
-    DropdownMenuItem(
-      child: Text('https://english-e-reader.net/images/reader/1.png'),
-      value: C.fontLato,
-    ),
-  ].obs;
-// RxList<String> imageUrlList = [
-//     'assets/images/Admob.jpg',
-//     'assets/images/Admob.jpg',
-//     'assets/images/Admob.jpg',
-//
-//     // 'https://english-e-reader.net/images/reader/1.png',
-//     // 'https://english-e-reader.net/images/reader/1.png',
-//     // 'https://english-e-reader.net/images/reader/1.png',
-//
-//   ].obs;
+
+
 
   RxList<DropdownMenuItem<TextAlign>> listTextAlign = [
     DropdownMenuItem(
@@ -264,7 +224,7 @@ class ReadBookController extends AppController with WidgetsBindingObserver {
   // Chnages in Font Family
   changeFontFamily(value) async{
 
-
+    print("this iss font ${value}");
     setFontFamily.value = value;
     if(formatedDataId.value==''){
       await storeFormatedApiCalling();
@@ -292,6 +252,8 @@ class ReadBookController extends AppController with WidgetsBindingObserver {
   }
 
   changeBackgroundColor(color) async{
+    setBGColorKey(true);
+
     isBGColorSelected.value = true;
     backGroundColor.value = color;
 
@@ -322,7 +284,14 @@ class ReadBookController extends AppController with WidgetsBindingObserver {
     imageChoose.value = bgImageList[0];
     await getPopupKey();
     await getPlayerKey();
-   await getFormattedDataApiCalling();
+    await getBGColor();
+    await getFormattedDataApiCalling();
+    var modeValue = await
+    DatabaseHelper.databaseHelperInstance.getParticularData(key: DatabaseConst.columnMode);
+    if(modeValue=='1')
+      isDarkMode.value = true;
+    else
+      isDarkMode.value = false;
 
     userStatus.value = await DatabaseHelper.databaseHelperInstance.getParticularData(key: DatabaseConst.columnStatus);
 
@@ -395,13 +364,13 @@ class ReadBookController extends AppController with WidgetsBindingObserver {
   Future<void> myOnInit() async {
     imageChoose.value = bgImageList[0];
     isDarkMode.value = await DatabaseHelper.databaseHelperInstance
-            .getParticularData(key: DatabaseConst.columnMode) ==
+        .getParticularData(key: DatabaseConst.columnMode) ==
         "1";
     modeValue.value = await DatabaseHelper.databaseHelperInstance
-            .getParticularData(key: DatabaseConst.columnMode) ==
+        .getParticularData(key: DatabaseConst.columnMode) ==
         "1";
     isMamber.value = await DatabaseHelper.databaseHelperInstance
-            .getParticularData(key: DatabaseConst.columnStatus) ==
+        .getParticularData(key: DatabaseConst.columnStatus) ==
         "active";
     inAsyncCall.value = true;
     isBookmark.value = bookmark;
@@ -439,7 +408,7 @@ class ReadBookController extends AppController with WidgetsBindingObserver {
       int rMinutes = sMinutes - (sHours * 60);
       int rSeconds = sSeconds - (sMinutes * 60 + sHours * 60 * 60);
       currentPositionLabel.value =
-          "${(rHours <= 9) ? '0$rHours' : '$rHours'}:${(rMinutes <= 9) ? '0$rMinutes' : '$rMinutes'}:${(rSeconds <= 9) ? '0$rSeconds' : '$rSeconds'}";
+      "${(rHours <= 9) ? '0$rHours' : '$rHours'}:${(rMinutes <= 9) ? '0$rMinutes' : '$rMinutes'}:${(rSeconds <= 9) ? '0$rSeconds' : '$rSeconds'}";
     });
 
     player.processingStateStream.listen((event) async {
@@ -463,7 +432,7 @@ class ReadBookController extends AppController with WidgetsBindingObserver {
 
   Future<void> showMediaPlayerNotification(String title, String artist) async {
     const AndroidNotificationDetails androidPlatformChannelSpecifics =
-        AndroidNotificationDetails(
+    AndroidNotificationDetails(
       'your_channel_id',
       'your_channel_name',
       importance: Importance.max,
@@ -474,7 +443,7 @@ class ReadBookController extends AppController with WidgetsBindingObserver {
       styleInformation: MediaStyleInformation(),
     );
     const NotificationDetails platformChannelSpecifics =
-        NotificationDetails(android: androidPlatformChannelSpecifics);
+    NotificationDetails(android: androidPlatformChannelSpecifics);
 
     await flutterLocalNotificationsPlugin.show(
       0,
@@ -491,6 +460,12 @@ class ReadBookController extends AppController with WidgetsBindingObserver {
     prefs.setInt('popup', key);
     print('set popup key');
   }
+  Future<void> setBGColorKey(key) async {
+    final prefs = await SharedPreferences.getInstance();
+
+    prefs.setBool('bgcolor', key);
+    print('set bgColor $key');
+  }
 
   Future<void> getPopupKey() async {
     print('Popup running');
@@ -501,6 +476,19 @@ class ReadBookController extends AppController with WidgetsBindingObserver {
 
     print('YOUR Popup read book  - $popupvalue');
     print('YOUR USER KEY - $Key');
+  }
+  Future<void> getBGColor() async {
+
+    final prefs = await SharedPreferences.getInstance();
+    final key = prefs.get('bgcolor');
+    if(key.toString()=='true')
+      isBGColorSelected.value = true;
+    else
+      isBGColorSelected.value = false;
+
+
+    print('YOUR color  - ${ isBGColorSelected.value}');
+    print('YOUR color KEY - $Key');
   }
 
   Future<void> getChaptersApiCalling() async {
@@ -1072,7 +1060,7 @@ class ReadBookController extends AppController with WidgetsBindingObserver {
     audio = "";
     example = "";
     String value =
-        selection.textInside(CM.parseHtmlString(selectedChapterContent.value));
+    selection.textInside(CM.parseHtmlString(selectedChapterContent.value));
     getDictionaryApiCalling(value: value);
     if (value.trim().toString().isNotEmpty) {
       showDialog(
@@ -1083,133 +1071,133 @@ class ReadBookController extends AppController with WidgetsBindingObserver {
   }
 
   AlertDialog alertDialogView({required String value}) => AlertDialog(
-        backgroundColor: Col.borderColor,
-        shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(10.px),
-            side: BorderSide(width: 2.px, color: Col.secondary)),
-        title: Obx(() {
-          if (responseCodeDictionary.value == 200) {
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+    backgroundColor: Col.borderColor,
+    shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(10.px),
+        side: BorderSide(width: 2.px, color: Col.secondary)),
+    title: Obx(() {
+      if (responseCodeDictionary.value == 200) {
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Expanded(
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        children: [
-                          Flexible(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  value,
-                                  style: CT.openSansBodyLarge(),
-                                ),
-                              ],
-                            ),
-                          ),
-                          if (audio.isNotEmpty)
-                            commonButtonView(
-                                onTap: () => clickOnVoiceNote(),
-                                image: const Icon(Icons.volume_up_sharp))
-                        ],
-                      ),
-                    ),
-                    commonButtonView(
-                        onTap: () => clickOnCrossIcon(),
-                        image: const Icon(Icons.close))
-                  ],
-                ),
-                if (dictionary != null &&
-                    dictionary?.listOfDictionary != null &&
-                    dictionary!.listOfDictionary!.isNotEmpty &&
-                    dictionary?.listOfDictionary?[0].meanings != null &&
-                    dictionary!.listOfDictionary![0].meanings!.isNotEmpty &&
-                    dictionary?.listOfDictionary?[0].meanings?[0].definitions !=
-                        null &&
-                    dictionary!.listOfDictionary![0].meanings![0].definitions!
-                        .isNotEmpty &&
-                    dictionary?.listOfDictionary?[0].meanings?[0]
-                            .definitions?[0].definition !=
-                        null)
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                Expanded(
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
                     children: [
-                      SizedBox(
-                        height: 4.px,
-                      ),
-                      Text(
-                        "phrasal verb of $value:",
-                        style: CT.openSansTitleMedium(),
-                      ),
-                      SizedBox(
-                        height: 4.px,
-                      ),
-                      Text(
-                        "1.${dictionary?.listOfDictionary?[0].meanings?[0].definitions?[0].definition ?? ""}",
-                        style: CT.openSansBodyMedium(),
-                      ),
-                      if (example.isNotEmpty)
-                        SizedBox(
-                          height: 4.px,
+                      Flexible(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              value,
+                              style: CT.openSansBodyLarge(),
+                            ),
+                          ],
                         ),
-                      if (example.isNotEmpty)
-                        Text(
-                          "EX.: \"$example\"",
-                          style: CT.openSansBodyMedium(),
-                        ),
+                      ),
+                      if (audio.isNotEmpty)
+                        commonButtonView(
+                            onTap: () => clickOnVoiceNote(),
+                            image: const Icon(Icons.volume_up_sharp))
                     ],
                   ),
-              ],
-            );
-          } else if (responseCodeDictionary.value == 0) {
-            return Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                SizedBox(
-                  height: 40.px,
-                  width: 40.px,
-                  child: CW.commonProgressBarView(),
                 ),
+                commonButtonView(
+                    onTap: () => clickOnCrossIcon(),
+                    image: const Icon(Icons.close))
               ],
-            );
-          } else if (responseCodeDictionary.value == 404) {
-            return Column(
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(value, style: CT.openSansBodyLarge()),
-                        ],
-                      ),
+            ),
+            if (dictionary != null &&
+                dictionary?.listOfDictionary != null &&
+                dictionary!.listOfDictionary!.isNotEmpty &&
+                dictionary?.listOfDictionary?[0].meanings != null &&
+                dictionary!.listOfDictionary![0].meanings!.isNotEmpty &&
+                dictionary?.listOfDictionary?[0].meanings?[0].definitions !=
+                    null &&
+                dictionary!.listOfDictionary![0].meanings![0].definitions!
+                    .isNotEmpty &&
+                dictionary?.listOfDictionary?[0].meanings?[0]
+                    .definitions?[0].definition !=
+                    null)
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(
+                    height: 4.px,
+                  ),
+                  Text(
+                    "phrasal verb of $value:",
+                    style: CT.openSansTitleMedium(),
+                  ),
+                  SizedBox(
+                    height: 4.px,
+                  ),
+                  Text(
+                    "1.${dictionary?.listOfDictionary?[0].meanings?[0].definitions?[0].definition ?? ""}",
+                    style: CT.openSansBodyMedium(),
+                  ),
+                  if (example.isNotEmpty)
+                    SizedBox(
+                      height: 4.px,
                     ),
-                    commonButtonView(
-                        onTap: () => clickOnCrossIcon(),
-                        image: const Icon(Icons.close))
-                  ],
+                  if (example.isNotEmpty)
+                    Text(
+                      "EX.: \"$example\"",
+                      style: CT.openSansBodyMedium(),
+                    ),
+                ],
+              ),
+          ],
+        );
+      } else if (responseCodeDictionary.value == 0) {
+        return Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            SizedBox(
+              height: 40.px,
+              width: 40.px,
+              child: CW.commonProgressBarView(),
+            ),
+          ],
+        );
+      } else if (responseCodeDictionary.value == 404) {
+        return Column(
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(value, style: CT.openSansBodyLarge()),
+                    ],
+                  ),
                 ),
-                SizedBox(
-                  height: 10.px,
-                ),
-                Text(
-                  "No Result Found",
-                  style: CT.openSansBodyMedium(),
-                ),
+                commonButtonView(
+                    onTap: () => clickOnCrossIcon(),
+                    image: const Icon(Icons.close))
               ],
-            );
-          }
-          return const SizedBox();
-        }),
-      );
+            ),
+            SizedBox(
+              height: 10.px,
+            ),
+            Text(
+              "No Result Found",
+              style: CT.openSansBodyMedium(),
+            ),
+          ],
+        );
+      }
+      return const SizedBox();
+    }),
+  );
 
   Widget commonButtonView(
-          {required Widget image, required VoidCallback onTap}) =>
+      {required Widget image, required VoidCallback onTap}) =>
       InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(30.px),
@@ -1238,65 +1226,67 @@ class ReadBookController extends AppController with WidgetsBindingObserver {
 
   Future<void> getFormattedDataApiCalling() async {
     try{
-    http.Response? response = await HttpMethod.instance.getRequest(
-      url: UriConstant.endPointGetFormatedData,
-    );
+      http.Response? response = await HttpMethod.instance.getRequest(
+        url: UriConstant.endPointGetFormatedData,
+      );
 
 
 
-    getFormatttedData = GetFormatedData.fromJson(jsonDecode(response!.body ?? ""));
+      getFormatttedData = GetFormatedData.fromJson(jsonDecode(response!.body ?? ""));
 
-    if (getFormatttedData.status == true){
-    if (CM.responseCheckForGetMethod(response: response)) {
-      print("get format ${getFormatttedData.data!.backGroundColor}");
-
-
+      if (getFormatttedData.status == true){
+        if (CM.responseCheckForGetMethod(response: response)) {
+          print("get format ${getFormatttedData.data!.backGroundColor}");
 
 
 
-      // print(
-      //     " back value ${setFontStyle.value.toString()},${imageChoose.value.bank_logo.toString()},"
-      //         "${setTextAlign.value.toString()},${isDarkMode.value.toString()},"
-      //         "${setFontFamily.value.toString()},${textColor.value.toString()},"
-      //         "${backGroundColor.value.toString()},${selectFontSize.value.toString()}");
-      // backGroundColor.value = bgColorColor(getFormatttedData.data!.backGroundColor.toString());
-      formatedDataId.value = getFormatttedData.data!.id.toString();
-      if (getFormatttedData.data!.setFontStyle == "FontStyle.normal") {
-        setFontStyle.value = FontStyle.normal;
-      } else {
-        setFontStyle.value = FontStyle.italic;
-      }
-      if (getFormatttedData.data!.setImage == null ||
-          getFormatttedData.data!.setImage == "assets\/images\/BGImg (1).png") {
-        isBGColorSelected.value = true;
-      } else {
-        imageChoose.value.bank_logo.value = getFormatttedData.data!.setImage!;
-      }
 
 
-      if (getFormatttedData.data!.setTextAlign == "TextAlign.left") {
-        setTextAlign.value = TextAlign.left;
-      } else if (getFormatttedData.data!.setTextAlign == "TextAlign.center") {
-        setTextAlign.value = TextAlign.center;
-      } else {
-        setTextAlign.value = TextAlign.right;
-      }
-      isDarkMode.value =
-          bool.parse(getFormatttedData.data!.isDarkmode.toString());
-      textColor.value = parseColor(getFormatttedData.data!.textColor.toString());
-        print(
-            " back value ${setFontStyle.value.toString()},${imageChoose.value.bank_logo.toString()},"
-                "${setTextAlign.value.toString()},${isDarkMode.value.toString()},"
-                "${setFontFamily.value.toString()},${textColor.value.toString()},"
-                "${backGroundColor.value.toString()},${selectFontSize.value.toString()}");
-      backGroundColor.value = bgColorColor(getFormatttedData.data!.backGroundColor.toString());
+          // print(
+          //     " back value ${setFontStyle.value.toString()},${imageChoose.value.bank_logo.toString()},"
+          //         "${setTextAlign.value.toString()},${isDarkMode.value.toString()},"
+          //         "${setFontFamily.value.toString()},${textColor.value.toString()},"
+          //         "${backGroundColor.value.toString()},${selectFontSize.value.toString()}");
+          // backGroundColor.value = bgColorColor(getFormatttedData.data!.backGroundColor.toString());
+          formatedDataId.value = getFormatttedData.data!.id.toString();
+          if (getFormatttedData.data!.setFontStyle == "FontStyle.normal") {
+            setFontStyle.value = FontStyle.normal;
+          } else {
+            setFontStyle.value = FontStyle.italic;
+          }
+          if (getFormatttedData.data!.setImage == null ||
+              getFormatttedData.data!.setImage == "assets\/images\/BGImg (1).png") {
+            isBGColorSelected.value = true;
+          } else {
+            imageChoose.value.bank_logo.value = getFormatttedData.data!.setImage!;
+          }
 
 
-      selectFontSize.value = double.parse(getFormatttedData.data!.selectFontSize.toString());
+          if (getFormatttedData.data!.setTextAlign == "TextAlign.left") {
+            setTextAlign.value = TextAlign.left;
+          } else if (getFormatttedData.data!.setTextAlign == "TextAlign.center") {
+            setTextAlign.value = TextAlign.center;
+          } else {
+            setTextAlign.value = TextAlign.right;
+          }
+          isDarkMode.value =
+              bool.parse(getFormatttedData.data!.isDarkmode.toString());
+          backGroundColor.value = bgColorColor(getFormatttedData.data!.backGroundColor.toString());
+          setFontFamily.value = getFormatttedData.data!.setFontFamily!.toString();
 
 
-    }
-    } }
+          selectFontSize.value = double.parse(getFormatttedData.data!.selectFontSize.toString());
+          textColor.value = parseColor(getFormatttedData.data!.textColor.toString());
+          print(
+              " back value ${setFontStyle.value.toString()},${imageChoose.value.bank_logo.toString()},"
+                  "${setTextAlign.value.toString()},${isDarkMode.value.toString()},"
+                  "${setFontFamily.value.toString()},${textColor.value.toString()},"
+                  "${backGroundColor.value.toString()},${selectFontSize.value.toString()}");
+
+
+
+        }
+      } }
 
     catch(e) {
       print("Something went wrong $e");

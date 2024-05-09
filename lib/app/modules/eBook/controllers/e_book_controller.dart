@@ -88,8 +88,7 @@ class EBookController extends AppController {
     responseCode.value = response?.statusCode ?? 0;
     queryParametersForAllViewBooks.clear();
     if (CM.responseCheckForGetMethod(response: response)) {
-      getDataModel.value =
-          GetDashBoardBooksModel.fromJson(jsonDecode(response?.body ?? ""));
+      getDataModel.value = GetDashBoardBooksModel.fromJson(jsonDecode(response?.body ?? ""));
       if (offset == 0) {
         booksList.clear();
       }
